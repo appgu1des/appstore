@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>Как сменить регион App Store с России на США</title>
+<style>
+  :root{
+    --bg:#f5f5f7; --card:#fff; --ink:#1d1d1f; --muted:#6e6e73; --line:#e5e5ea;
+    --blue:#0a84ff; --green:#30d158; --red:#ff453a; --amber:#ff9f0a; --hl:#fff4cc;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#000; --card:#1c1c1e; --ink:#f5f5f7; --muted:#98989d; --line:#38383a; --hl:#4a3f12; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+  .wrap{max-width:640px;margin:0 auto;padding:20px 16px 60px}
+  h1{font-size:28px;line-height:1.2;margin:8px 0 6px;letter-spacing:-.02em}
+  .lead{color:var(--muted);margin:0 0 20px}
+  h2{font-size:20px;margin:0 0 10px;letter-spacing:-.01em}
+  .card{background:var(--card);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .warn{border-left:5px solid var(--amber)}
+  .step{display:flex;gap:12px;align-items:flex-start}
+  .num{flex:0 0 34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:17px}
+  .step h2{margin-top:4px}
+  .muted{color:var(--muted);font-size:14px}
+  ul.check{list-style:none;padding:0;margin:8px 0 0}
+  ul.check li{padding:8px 0 8px 32px;position:relative;border-top:1px solid var(--line)}
+  ul.check li:first-child{border-top:0}
+  ul.check li::before{content:"";position:absolute;left:2px;top:11px;width:18px;height:18px;border:2px solid var(--muted);border-radius:6px}
+  ul.check li.done::before{background:var(--green);border-color:var(--green)}
+  ul.check li.done::after{content:"✓";position:absolute;left:6px;top:7px;color:#fff;font-weight:700;font-size:14px}
+  ul.check li{cursor:pointer;user-select:none}
+  .path{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center;font-weight:600}
+  .path span.arrow{color:var(--muted);font-weight:400}
+  .tag{background:var(--bg);border-radius:8px;padding:2px 8px}
+  .en{color:var(--muted);font-weight:400;font-size:13px}
+
+  /* phone mockup */
+  .phone{width:250px;margin:14px auto 4px;border:10px solid #111;border-radius:38px;background:#f2f2f7;overflow:hidden;color:#000;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  .phone .notch{height:22px;background:#f2f2f7;display:flex;justify-content:center;align-items:center}
+  .phone .notch i{display:block;width:70px;height:16px;background:#111;border-radius:10px}
+  .phone .title{font-weight:700;font-size:20px;padding:4px 14px 8px}
+  .phone .nav{display:flex;justify-content:space-between;padding:2px 12px 8px;font-size:13px}
+  .phone .nav b{font-size:14px}
+  .phone .nav .b{color:#0a84ff}
+  .phone .grp{background:#fff;margin:0 10px 10px;border-radius:10px;overflow:hidden}
+  .phone .row{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-top:1px solid #e5e5ea}
+  .phone .row:first-child{border-top:0}
+  .phone .row .chev{color:#c7c7cc}
+  .phone .row.hl{background:#fff4cc;outline:2px solid #ff9f0a;outline-offset:-2px;font-weight:600}
+  .phone .row .blue{color:#0a84ff}
+  .phone .ava{display:flex;gap:10px;align-items:center;padding:10px 12px}
+  .phone .ava .c{width:38px;height:38px;border-radius:50%;background:#c7c7cc;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+  .phone .ava small{display:block;color:#8e8e93;font-size:11px}
+  .phone .lbl{color:#8e8e93;font-size:11px;padding:4px 22px;text-transform:uppercase}
+  .phone .field{display:flex;justify-content:space-between;padding:8px 12px;border-top:1px solid #e5e5ea}
+  .phone .field:first-child{border-top:0}
+  .phone .field span:first-child{color:#000}
+  .phone .field span:last-child{color:#8e8e93}
+  .phone .field.hl{background:#fff4cc}
+  .phone .tick{color:#0a84ff;font-weight:700}
+  .phone .space{height:10px}
+  .cap{text-align:center;font-size:13px;color:var(--muted);margin:6px 0 0}
+
+  /* copy fields */
+  .fields{margin-top:10px}
+  .f{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+  .f:first-child{border-top:0}
+  .f .k{flex:1;min-width:0}
+  .f .k .name{font-size:13px;color:var(--muted)}
+  .f .k .val{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:17px;font-weight:600;word-break:break-word}
+  .f .k .val.empty{color:var(--muted);font-family:inherit;font-weight:400;font-size:15px}
+  button.copy{flex:0 0 auto;border:0;border-radius:12px;background:var(--blue);color:#fff;font:600 15px/1 inherit;padding:11px 14px;min-width:104px;cursor:pointer;font-family:inherit}
+  button.copy.ok{background:var(--green)}
+  .note{background:var(--hl);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+  details{border-top:1px solid var(--line);padding:10px 0}
+  details:first-of-type{border-top:0}
+  summary{font-weight:600;cursor:pointer}
+  details p{margin:8px 0 0;font-size:15px}
+  .done-banner{text-align:center;font-size:40px;margin:4px 0 0}
+  a{color:var(--blue)}
+  .wm{position:fixed;inset:0;z-index:8;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='180'%3E%3Ctext x='130' y='95' text-anchor='middle' transform='rotate(-30 130 90)' font-family='-apple-system,Helvetica,Arial,sans-serif' font-size='26' font-weight='700' fill='%23808080' fill-opacity='0.13'%3Epetruhavpn%3C/text%3E%3C/svg%3E");
+    background-repeat:repeat}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#1d1d1f;color:#fff;padding:10px 16px;border-radius:14px;font-size:15px;transition:transform .25s,opacity .25s;opacity:0;pointer-events:none;z-index:9}
+  .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>🇷🇺 → 🇺🇸 Как сменить регион App Store на США</h1>
+  <p class="lead">Пошагово, с картинками. Все данные для заполнения — в конце шага 6, у каждого поля есть кнопка «Скопировать». Займёт 5–10 минут.</p>
+
+  <!-- BEFORE -->
+  <div class="card warn">
+    <h2>⚠️ Сначала проверьте 4 вещи</h2>
+    <p class="muted" style="margin:0">Если хотя бы один пункт не выполнен, iPhone не даст сменить регион. Нажимайте на пункты, чтобы отметить.</p>
+    <ul class="check">
+      <li><b>Баланс App Store = 0 ₽.</b> Если на счёте остались деньги — потратьте их (купите что-нибудь, продлите iCloud). Посмотреть баланс: App Store → ваша аватарка вверху справа.</li>
+      <li><b>Нет активных подписок.</b> Настройки → ваше имя → «Подписки». Отмените все и <u>дождитесь окончания оплаченного периода</u>.</li>
+      <li><b>Вы не в «Семейном доступе».</b> Настройки → ваше имя → «Семья» → выйти из семьи (или попросить организатора удалить вас).</li>
+      <li><b>Нет незавершённых возвратов денег и предзаказов</b> в App Store.</li>
+    </ul>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="card">
+    <div class="step"><div class="num">1</div><div>
+      <h2>Откройте Настройки и нажмите на своё имя</h2>
+      <div class="path"><span class="tag">⚙️ Настройки</span><span class="arrow">→</span><span class="tag">Ваше имя (самый верх)</span></div>
+    </div></div>
+    <div class="phone">
+      <div class="notch"><i></i></div>
+      <div class="title">Настройки</div>
+      <div class="grp"><div class="ava hl" style="background:#fff4cc;outline:2px solid #ff9f0a;outline-offset:-2px"><div class="c">ИИ</div><div><b>Иван Иванов</b><small>Аккаунт Apple, iCloud и другое</small></div></div></div>
+      <div class="grp">
+        <div class="row"><span>✈️ Авиарежим</span></div>
+        <div class="row"><span>📶 Wi‑Fi</span><span class="chev">›</span></div>
+        <div class="row"><span>🔵 Bluetooth</span><span class="chev">›</span></div>
+      </div>
+      <div class="space"></div>
+    </div>
+    <p class="cap">Нажмите на блок с вашим именем и фото</p>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="card">
+    <div class="step"><div class="num">2</div><div>
+      <h2>«Контент и покупки» → «Просмотреть»</h2>
+      <div class="path"><span class="tag">Контент и покупки</span><span class="arrow">→</span><span class="tag">Просмотреть учётную запись</span></div>
+      <p class="en">По‑английски: Media &amp; Purchases → View Account</p>
+      <p class="muted">Подтвердите Face ID / Touch ID или паролем от Apple ID.</p>
+    </div></div>
+    <div class="phone">
+      <div class="notch"><i></i></div>
+      <div class="nav"><span class="b">‹ Настройки</span><b>Аккаунт Apple</b><span></span></div>
+      <div class="grp">
+        <div class="row"><span>Личная информация</span><span class="chev">›</span></div>
+        <div class="row"><span>Вход и безопасность</span><span class="chev">›</span></div>
+        <div class="row"><span>Оплата и доставка</span><span class="chev">›</span></div>
+        <div class="row"><span>Подписки</span><span class="chev">›</span></div>
+      </div>
+      <div class="grp">
+        <div class="row"><span>iCloud</span><span class="chev">›</span></div>
+        <div class="row">
+          <span>Семейный доступ</span><span class="chev">›</span></div>
+        <div class="row hl"><span>Контент и покупки</span><span class="chev">›</span></div>
+      </div>
+      <div class="grp">
+        <div class="row"><span class="blue">Просмотреть учетную запись</span></div>
+        <div class="row"><span class="blue">Выйти</span></div>
+      </div>
+      <div class="space"></div>
+    </div>
+    <p class="cap">Нажмите «Контент и покупки» — снизу появится меню, в нём «Просмотреть учётную запись»</p>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="card">
+    <div class="step"><div class="num">3</div><div>
+      <h2>«Страна или регион» → «Изменить страну или регион»</h2>
+      <p class="en">По‑английски: Country/Region → Change Country or Region</p>
+    </div></div>
+    <div class="phone">
+      <div class="notch"><i></i></div>
+      <div class="nav"><span></span><b>Учетная запись</b><span class="b">Готово</span></div>
+      <div class="grp">
+        <div class="row"><span>Apple ID</span><span style="color:#8e8e93">ivan@…</span></div>
+        <div class="row"><span>Управлять платежами</span><span class="chev">›</span></div>
+        <div class="row hl"><span>Страна или регион</span><span class="chev">›</span></div>
+      </div>
+      <div class="grp">
+        <div class="row"><span>Оценки и отзывы</span><span class="chev">›</span></div>
+        <div class="row"><span>Подписки</span><span class="chev">›</span></div>
+        <div class="row"><span>История покупок</span><span class="chev">›</span></div>
+      </div>
+      <div class="space"></div>
+    </div>
+    <p class="cap">Далее нажмите синюю надпись «Изменить страну или регион»</p>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="card">
+    <div class="step"><div class="num">4</div><div>
+      <h2>Выберите «США» и примите условия</h2>
+      <p>В длинном списке найдите <b>«США»</b> (или <b>United States</b>) и нажмите на неё.</p>
+      <p>Откроется текст условий на английском. Нажмите <b>Agree</b> вверху справа, затем ещё раз <b>Agree</b> во всплывающем окне.</p>
+    </div></div>
+    <div class="phone">
+      <div class="notch"><i></i></div>
+      <div class="nav"><span class="b">‹ Назад</span><b>Страна или регион</b><span></span></div>
+      <div class="grp">
+        <div class="row"><span>Узбекистан</span></div>
+        <div class="row"><span>Украина</span></div>
+        <div class="row"><span>Уругвай</span></div>
+        <div class="row hl"><span>США</span><span class="tick">✓</span></div>
+        <div class="row"><span>Фиджи</span></div>
+      </div>
+      <div class="space"></div>
+    </div>
+    <p class="cap">Список по алфавиту — «США» ближе к концу, на букву «С»</p>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="card">
+    <div class="step"><div class="num">5</div><div>
+      <h2>Способ оплаты: выберите «None»</h2>
+      <p>Вверху экрана в разделе <b>Payment Method</b> отметьте <b>None</b> (это значит «без карты»). Российская карта здесь не подойдёт.</p>
+    </div></div>
+    <div class="phone">
+      <div class="notch"><i></i></div>
+      <div class="nav"><span class="b">Cancel</span><b>Payment</b><span class="b">Next</span></div>
+      <div class="lbl">Payment method</div>
+      <div class="grp">
+        <div class="row"><span>💳 Credit/Debit Card</span></div>
+        <div class="row"><span> PayPal</span></div>
+        <div class="row hl"><span>None</span><span class="tick">✓</span></div>
+      </div>
+      <div class="lbl">Billing address</div>
+      <div class="grp">
+        <div class="field"><span>Street</span><span>…</span></div>
+        <div class="field"><span>City</span><span>…</span></div>
+      </div>
+      <div class="space"></div>
+    </div>
+    <p class="cap">Если «None» нет в списке — смотрите раздел «Если что‑то пошло не так» внизу</p>
+  </div>
+
+  <!-- STEP 6 -->
+  <div class="card">
+    <div class="step"><div class="num">6</div><div>
+      <h2>Заполните адрес — просто копируйте</h2>
+      <p class="muted" style="margin:0">Нажмите «Скопировать» → в iPhone нажмите на нужное поле → «Вставить». Это публичный адрес аэропорта Портленда (штат Орегон — там нет налога с продаж).</p>
+    </div></div>
+
+    <div class="phone">
+      <div class="notch"><i></i></div>
+      <div class="nav"><span class="b">Cancel</span><b>Payment</b><span class="b">Next</span></div>
+      <div class="lbl">Billing address</div>
+      <div class="grp">
+        <div class="field"><span>First name</span><span>Ivan</span></div>
+        <div class="field"><span>Last name</span><span>Ivanov</span></div>
+        <div class="field hl"><span>Street</span><span>7000 NE Airport Way</span></div>
+        <div class="field"><span>Street</span><span>(пусто)</span></div>
+        <div class="field hl"><span>City</span><span>Portland</span></div>
+        <div class="field hl"><span>State</span><span>OR</span></div>
+        <div class="field hl"><span>Zip</span><span>97218</span></div>
+        <div class="field hl"><span>Phone</span><span>503 | 4604234</span></div>
+      </div>
+      <div class="space"></div>
+    </div>
+    <p class="cap">Так должно выглядеть после заполнения</p>
+
+    <div class="fields">
+      <div class="f"><div class="k"><div class="name">First name — Имя (латиницей)</div><div class="val empty">Ваше имя английскими буквами, например Ivan</div></div></div>
+      <div class="f"><div class="k"><div class="name">Last name — Фамилия (латиницей)</div><div class="val empty">Ваша фамилия английскими буквами, например Ivanov</div></div></div>
+      <div class="f"><div class="k"><div class="name">Street — Улица (первая строка)</div><div class="val">7000 NE Airport Way</div></div><button class="copy" data-v="7000 NE Airport Way">Скопировать</button></div>
+      <div class="f"><div class="k"><div class="name">Street — вторая строка</div><div class="val empty">Оставьте пустой</div></div></div>
+      <div class="f"><div class="k"><div class="name">City — Город</div><div class="val">Portland</div></div><button class="copy" data-v="Portland">Скопировать</button></div>
+      <div class="f"><div class="k"><div class="name">State — Штат (выбирается из списка)</div><div class="val">OR - Oregon</div></div><button class="copy" data-v="Oregon">Скопировать</button></div>
+      <div class="f"><div class="k"><div class="name">Zip — Почтовый индекс</div><div class="val">97218</div></div><button class="copy" data-v="97218">Скопировать</button></div>
+      <div class="f"><div class="k"><div class="name">Phone — Код города (первое маленькое поле)</div><div class="val">503</div></div><button class="copy" data-v="503">Скопировать</button></div>
+      <div class="f"><div class="k"><div class="name">Phone — Номер (второе поле)</div><div class="val">4604234</div></div><button class="copy" data-v="4604234">Скопировать</button></div>
+    </div>
+    <div class="note">💡 <b>State</b> обычно выбирается прокруткой списка, а не вводом: найдите в нём <b>OR - Oregon</b>. Если телефон — одно общее поле, вставьте <b>5034604234</b> <button class="copy" data-v="5034604234" style="min-width:auto;padding:7px 10px;font-size:13px;margin-left:4px">Скопировать</button></div>
+    <p style="margin-bottom:0">Когда всё заполнено — нажмите <b>Next</b> вверху справа.</p>
+  </div>
+
+  <!-- STEP 7 -->
+  <div class="card">
+    <div class="step"><div class="num">7</div><div>
+      <h2>Готово — перезапустите App Store</h2>
+      <p>Появится экран <b>Account Created</b> или вас вернёт в настройки. Закройте App Store (смахните его вверх в списке открытых приложений) и откройте снова — магазин станет американским, на английском и с ценами в долларах.</p>
+    </div></div>
+    <div class="done-banner">🎉</div>
+  </div>
+
+  <!-- AFTER -->
+  <div class="card">
+    <h2>💵 Как теперь платить</h2>
+    <p style="margin-top:0">Бесплатные приложения качаются сразу. Для платных покупок и подписок пополняйте баланс <b>подарочными картами App Store именно для США (в долларах)</b> — их продают онлайн‑магазины кодов. Активация: App Store → аватарка вверху справа → <b>Redeem Gift Card or Code</b> → ввести код.</p>
+    <p class="muted" style="margin-bottom:0">Карта другой страны (например, турецкая) к американскому аккаунту не подойдёт — регион карты должен совпадать с регионом аккаунта.</p>
+  </div>
+
+  <div class="card">
+    <h2>🆘 Если что‑то пошло не так</h2>
+    <details><summary>Пишет, что нельзя сменить регион</summary>
+      <p>Почти всегда причина — остаток денег на балансе, действующая подписка (даже отменённая, но ещё не закончившаяся) или «Семейный доступ». Вернитесь к списку проверок в начале. Если подписка ещё не закончилась — подождите до даты окончания.</p></details>
+    <details><summary>Нет варианта «None» в способах оплаты</summary>
+      <p>Обычно мешает неоплаченный долг за прошлую покупку или активная подписка. Проверьте: Настройки → ваше имя → «Подписки» и «История покупок». Ещё вариант — создать новый Apple ID сразу с регионом США: выйдите из «Контента и покупок» (не из iCloud!), откройте App Store, нажмите «Загрузить» у любого бесплатного приложения → «Создать Apple ID» и укажите страну США и данные из шага 6.</p></details>
+    <details><summary>Ошибка в адресе / «Invalid zip code»</summary>
+      <p>Проверьте, что Zip — <b>97218</b>, City — <b>Portland</b>, а State — именно <b>Oregon</b>. Если копировали, убедитесь, что в начале или конце поля нет лишнего пробела.</p></details>
+    <details><summary>Пропали или не обновляются российские приложения</summary>
+      <p>Уже установленные приложения остаются на телефоне и работают. Но приложения, которых нет в американском App Store, не будут обновляться. Для обновления можно временно вернуть регион «Россия» тем же способом.</p></details>
+    <details><summary>Что будет с покупками и iCloud</summary>
+      <p>Купленные ранее приложения, фото, заметки и iCloud Drive остаются. Оплату iCloud+ после смены региона нужно будет проводить уже с американского баланса.</p></details>
+  </div>
+
+  <p class="muted" style="text-align:center">По правилам Apple регион аккаунта должен соответствовать стране, где вы живёте, — меняйте его на свой страх и риск.</p>
+</div>
+
+<div class="wm" aria-hidden="true"></div>
+<div class="toast" id="toast">Скопировано ✓</div>
+
+<script>
+  var toast=document.getElementById('toast'),t;
+  function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(t);t=setTimeout(function(){toast.classList.remove('show')},1400);}
+  function fallbackCopy(text){
+    var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+    ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+    ta.setSelectionRange(0,text.length);var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);return ok;
+  }
+  document.querySelectorAll('button.copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      var v=b.getAttribute('data-v'),orig=b.textContent;
+      function done(ok){
+        if(ok){b.classList.add('ok');b.textContent='✓ Готово';showToast('Скопировано: '+v);
+          setTimeout(function(){b.classList.remove('ok');b.textContent=orig},1500);}
+        else{showToast('Выделите текст и скопируйте вручную');}
+      }
+      try{
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          navigator.clipboard.writeText(v).then(function(){done(true)},function(){done(fallbackCopy(v))});
+        }else{done(fallbackCopy(v));}
+      }catch(e){done(fallbackCopy(v));}
+    });
+  });
+  document.querySelectorAll('ul.check li').forEach(function(li){
+    li.addEventListener('click',function(){li.classList.toggle('done')});
+  });
+
+  // Telegram Mini App
+  (function(){
+    var w=window.Telegram&&window.Telegram.WebApp; if(!w||!w.initData&&!w.platform) return;
+    try{w.ready();w.expand();}catch(e){}
+    var tp=w.themeParams||{}, r=document.documentElement.style;
+    if(tp.secondary_bg_color) r.setProperty('--bg',tp.secondary_bg_color);
+    if(tp.section_bg_color||tp.bg_color) r.setProperty('--card',tp.section_bg_color||tp.bg_color);
+    if(tp.text_color) r.setProperty('--ink',tp.text_color);
+    if(tp.hint_color) r.setProperty('--muted',tp.hint_color);
+    if(tp.button_color) r.setProperty('--blue',tp.button_color);
+    try{w.setHeaderColor(tp.secondary_bg_color||'#f5f5f7');w.setBackgroundColor(tp.secondary_bg_color||'#f5f5f7');}catch(e){}
+    document.addEventListener('click',function(e){
+      if(e.target.closest('button.copy,ul.check li')){try{w.HapticFeedback.impactOccurred('light');}catch(_){}}
+    },true);
+  })();
+</script>
+</body>
+</html>
