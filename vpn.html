@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>Как подключить VPN за 2 минуты</title>
+<style>
+  :root{
+    --bg:#f5f5f7; --card:#fff; --ink:#1d1d1f; --muted:#6e6e73; --line:#e5e5ea;
+    --blue:#0a84ff; --green:#30d158; --amber:#ff9f0a; --hl:#fff4cc;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#000; --card:#1c1c1e; --ink:#f5f5f7; --muted:#98989d; --line:#38383a; --hl:#4a3f12; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+  .wrap{max-width:640px;margin:0 auto;padding:20px 16px 60px}
+  h1{font-size:28px;line-height:1.2;margin:8px 0 6px;letter-spacing:-.02em}
+  .lead{color:var(--muted);margin:0 0 16px}
+  h2{font-size:20px;margin:0 0 10px;letter-spacing:-.01em}
+  .card{background:var(--card);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .warn{border-left:5px solid var(--amber)}
+  .video{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0 10px}
+  video{display:block;width:100%;max-height:55vh;margin:0 auto;border-radius:18px;background:#000;object-fit:contain}
+  .muted{color:var(--muted);font-size:14px}
+  ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+  ol.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;padding:10px 6px;border-top:1px solid var(--line);cursor:pointer;border-radius:12px;transition:background .2s}
+  ol.steps li:first-child{border-top:0}
+  ol.steps li::before{content:counter(s);flex:0 0 30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+  ol.steps li.final::before{content:"✓";background:var(--green)}
+  ol.steps li.now{background:var(--hl)}
+  ol.steps li span{padding-top:3px}
+  ol.steps small{display:block;color:var(--muted);font-size:13px}
+  b.btn{white-space:nowrap}
+  details{border-top:1px solid var(--line);padding:10px 0}
+  details:first-of-type{border-top:0}
+  summary{font-weight:600;cursor:pointer}
+  details p{margin:8px 0 0;font-size:15px}
+  a{color:var(--blue)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>🔐 Как подключить VPN за 2 минуты</h1>
+  <p class="lead">Посмотрите видео — нужная кнопка на каждом шаге подсвечена жёлтым. Нажмите на любой шаг ниже, чтобы перемотать видео к нему.</p>
+
+  <div class="video">
+    <video id="v" src="media/vpn-guide.mp4" poster="media/vpn-guide-poster.jpg" controls playsinline preload="metadata"></video>
+  </div>
+
+  <div class="card warn">
+    <h2>⚠️ Нет INCY в App Store?</h2>
+    <p style="margin:0">Приложение недоступно в российском App Store. Сначала смените регион на США — <a href="index.html">пошаговая инструкция</a>, а потом возвращайтесь сюда.</p>
+  </div>
+
+  <div class="card">
+    <h2>📋 Шаги</h2>
+    <ol class="steps" id="steps">
+      <li data-t="0"><span>Откройте бота и нажмите <b class="btn">«Старт»</b></span></li>
+      <li data-t="2.7"><span>Нажмите <b class="btn">«Подключить устройство»</b></span></li>
+      <li data-t="7.3"><span>Выберите <b class="btn">«Бесплатный период»</b> <small>3 дня бесплатно</small></span></li>
+      <li data-t="10.9"><span>Откройте наш канал <b class="btn">«24/7 VPN — Новостной»</b></span></li>
+      <li data-t="14.9"><span>Нажмите <b class="btn">«Подписаться»</b> и вернитесь в бота</span></li>
+      <li data-t="19.7"><span>Нажмите <b class="btn">«Проверить подписку»</b></span></li>
+      <li data-t="23.3"><span>Пробный период начислен — нажмите <b class="btn">«Добавить устройство»</b></span></li>
+      <li data-t="27.4"><span>Нажмите <b class="btn">«Авто-подключение»</b></span></li>
+      <li data-t="30.7"><span>На вопрос «Открыть ссылку?» нажмите <b class="btn">«Открыть»</b></span></li>
+      <li data-t="33.7"><span>На открывшейся странице во вкладке <b>INCY</b> нажмите <b class="btn">«App Store»</b></span></li>
+      <li data-t="40.0"><span>Установите приложение <b>INCY</b> и вернитесь назад <small>Если уже установлено — пропустите</small></span></li>
+      <li data-t="45.0"><span>Нажмите <b class="btn">«Добавить подписку»</b> <small>Приложение INCY откроется само</small></span></li>
+      <li data-t="51.6"><span>В INCY нажмите <b class="btn">«Импорт»</b></span></li>
+      <li data-t="55.0"><span>Нажмите на большую <b>кнопку включения</b> <small>iPhone может попросить разрешить добавить VPN — нажмите «Разрешить»</small></span></li>
+      <li data-t="59.8" class="final"><span><b>Готово — VPN подключён!</b> <small>Вернитесь в бота и нажмите «Готово, я подключил(а)»</small></span></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>🆘 Если что‑то не получилось</h2>
+    <details><summary>«Проверить подписку» не срабатывает</summary>
+      <p>Убедитесь, что вы именно подписались на канал (внизу канала вместо «Подписаться» должно быть «Вкл. звук»), затем вернитесь в бота и нажмите кнопку ещё раз.</p></details>
+    <details><summary>«Авто-подключение» не открывает INCY</summary>
+      <p>Нажмите в боте <b>«Другой способ»</b> — бот пришлёт ключ и инструкцию для ручного подключения. Можно также использовать приложение <b>Happ</b> — на странице подключения есть отдельная вкладка для него.</p></details>
+    <details><summary>VPN включён, но сайты не открываются</summary>
+      <p>В INCY выберите другой сервер из списка (например, «Германия») или снова нажмите «Автовыбор | Самый быстрый». Если не помогло — напишите в поддержку через кнопку «Техническая помощь» в боте.</p></details>
+  </div>
+</div>
+
+<script>
+  var v=document.getElementById('v'), items=[].slice.call(document.querySelectorAll('#steps li'));
+  items.forEach(function(li){
+    li.addEventListener('click',function(){
+      v.currentTime=parseFloat(li.dataset.t)+0.05; var p=v.play(); if(p&&p.catch)p.catch(function(){});
+      v.scrollIntoView({behavior:'smooth',block:'nearest'});
+      try{Telegram.WebApp.HapticFeedback.impactOccurred('light');}catch(e){}
+    });
+  });
+  v.addEventListener('timeupdate',function(){
+    var cur=-1; items.forEach(function(li,i){ if(v.currentTime>=parseFloat(li.dataset.t)) cur=i; });
+    items.forEach(function(li,i){ li.classList.toggle('now', i===cur && (v.currentTime>0)); });
+  });
+
+  // Telegram Mini App
+  (function(){
+    var w=window.Telegram&&window.Telegram.WebApp; if(!w||!w.initData&&!w.platform) return;
+    try{w.ready();w.expand();}catch(e){}
+    var tp=w.themeParams||{}, r=document.documentElement.style;
+    if(tp.secondary_bg_color) r.setProperty('--bg',tp.secondary_bg_color);
+    if(tp.section_bg_color||tp.bg_color) r.setProperty('--card',tp.section_bg_color||tp.bg_color);
+    if(tp.text_color) r.setProperty('--ink',tp.text_color);
+    if(tp.hint_color) r.setProperty('--muted',tp.hint_color);
+    if(tp.button_color) r.setProperty('--blue',tp.button_color);
+    try{w.setHeaderColor(tp.secondary_bg_color||'#f5f5f7');w.setBackgroundColor(tp.secondary_bg_color||'#f5f5f7');}catch(e){}
+  })();
+</script>
+</body>
+</html>
